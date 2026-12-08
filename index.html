@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เกมเติมคำภาษาอังกฤษ ป.3</title>
+<meta name="claude:search" content="เกมเติมคำภาษาอังกฤษสำหรับนักเรียนชั้นประถมศึกษาปีที่ 3 แบบเลือกคำตอบ มีประโยคที่เว้นช่องว่าง 10 ข้อต่อรอบ กดไอคอนลำโพงเพื่อฟังประโยคและคำศัพท์ออกเสียงภาษาอังกฤษ มีคะแนน ความหมายภาษาไทย และสรุปผล คล้ายแบบฝึกหัด cloze หรือเกมฝึกคำศัพท์">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f5bff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เติมคำ ป.3">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Noto+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef3ff;--card:#ffffff;--ink:#14213d;--muted:#5b6785;--line:#d5def5;
+  --accent:#2f5bff;--accent-ink:#ffffff;--blank:#ffd23f;--blank-ink:#14213d;
+  --ok:#12805c;--ok-bg:#dcf5ea;--bad:#b3261e;--bad-bg:#fde4e1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1730;--card:#18224a;--ink:#eef2ff;--muted:#a3afd6;--line:#2c3a73;
+  --accent:#7d98ff;--accent-ink:#0f1730;--blank:#ffd23f;--blank-ink:#14213d;
+  --ok:#6fe3b4;--ok-bg:#12382f;--bad:#ff9b92;--bad-bg:#442022;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1730;--card:#18224a;--ink:#eef2ff;--muted:#a3afd6;--line:#2c3a73;
+  --accent:#7d98ff;--accent-ink:#0f1730;--blank:#ffd23f;--blank-ink:#14213d;
+  --ok:#6fe3b4;--ok-bg:#12382f;--bad:#ff9b92;--bad-bg:#442022;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai Looped","Fredoka",system-ui,sans-serif;line-height:1.5;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Fredoka","Noto Sans Thai Looped",sans-serif;font-size:1.5rem;margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--muted);margin-bottom:8px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.sent{display:flex;gap:14px;align-items:flex-start}
+.spk{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer}
+.spk svg{width:26px;height:26px}
+.spk.sm{width:40px;height:40px;background:transparent;color:var(--accent);border:2px solid var(--line)}
+.spk.sm svg{width:20px;height:20px}
+.spk:focus-visible,.w:focus-visible,.next:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.spk.on{animation:pulse .6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.spk.on{animation:none}.bar i{transition:none}}
+#sentence{font-family:"Fredoka",sans-serif;font-size:1.55rem;line-height:1.45;margin:0}
+.blank{display:inline-block;min-width:4.2ch;padding:0 .4ch;border-radius:8px;background:var(--blank);color:var(--blank-ink);text-align:center}
+.blank.ok{background:var(--ok-bg);color:var(--ok)}
+.blank.bad{background:var(--bad-bg);color:var(--bad)}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:8px}
+.w{flex:1;font:600 1.15rem "Fredoka",sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.w:hover:not(:disabled){border-color:var(--accent)}
+.w.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.w.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.w:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-radius:14px;font-weight:600}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb small{display:block;font-weight:400;color:var(--ink);margin-top:2px}
+.next{margin-top:16px;width:100%;font:600 1.1rem "Noto Sans Thai Looped",sans-serif;padding:14px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.res{text-align:center}
+.big{font:600 3.2rem "Fredoka",sans-serif;margin:4px 0}
+.hint{color:var(--muted);font-size:.9rem;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>เกมเติมคำภาษาอังกฤษ ป.3</h1>
+  <div id="game">
+    <div class="top"><span id="prog">ข้อ 1/10</span><span id="score">คะแนน 0</span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="card">
+      <div class="sent">
+        <button class="spk" id="say" aria-label="ฟังประโยค"></button>
+        <p id="sentence"></p>
+      </div>
+      <div class="opts" id="opts"></div>
+      <div id="fb" hidden></div>
+      <button class="next" id="next" hidden>ข้อต่อไป</button>
+    </div>
+    <p class="hint" id="hint">กดลำโพงเพื่อฟังประโยค เลือกคำที่เติมได้ถูกต้อง หรือกดลำโพงข้างคำเพื่อฟังเสียงอ่าน</p>
+  </div>
+  <div id="end" class="card res" hidden>
+    <div class="big" id="final"></div>
+    <p id="msg"></p>
+    <button class="next" id="again">เล่นอีกครั้ง</button>
+  </div>
+</main>
+<script>
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const Q=[
+["I see with my ___.","eyes",["eyes","ears","nose","hands"],"ฉันมองด้วยตา"],
+["A ___ says meow.","cat",["cat","dog","cow","duck"],"แมวร้องเหมียว"],
+["The sky is ___.","blue",["blue","green","pink","black"],"ท้องฟ้าสีฟ้า"],
+["A banana is a ___.","fruit",["fruit","animal","color","toy"],"กล้วยเป็นผลไม้"],
+["My father and mother are my ___.","parents",["parents","friends","teachers","pets"],"พ่อและแม่คือผู้ปกครองของฉัน"],
+["I write with a ___.","pencil",["pencil","spoon","shoe","ball"],"ฉันเขียนด้วยดินสอ"],
+["One, two, ___, four.","three",["three","five","six","ten"],"หนึ่ง สอง สาม สี่"],
+["Today is Monday. Tomorrow is ___.","Tuesday",["Tuesday","Sunday","Friday","Saturday"],"วันนี้วันจันทร์ พรุ่งนี้วันอังคาร"],
+["I ___ a student.","am",["am","is","are","be"],"ฉันเป็นนักเรียน"],
+["She ___ my teacher.","is",["is","am","are","do"],"เธอเป็นครูของฉัน"],
+["They ___ my friends.","are",["are","is","am","be"],"พวกเขาเป็นเพื่อนของฉัน"],
+["I wear a ___ on my head.","hat",["hat","shoes","socks","shirt"],"ฉันสวมหมวกบนหัว"],
+["I wear ___ on my feet.","shoes",["shoes","hat","gloves","glasses"],"ฉันสวมรองเท้าที่เท้า"],
+["Fish live in the ___.","water",["water","tree","sky","house"],"ปลาอาศัยอยู่ในน้ำ"],
+["Birds can ___.","fly",["fly","drive","cook","read"],"นกบินได้"],
+["There is a ball ___ the box.","in",["in","red","run","big"],"มีลูกบอลอยู่ในกล่อง"],
+["I go to ___ every morning.","school",["school","rain","pencil","blue"],"ฉันไปโรงเรียนทุกเช้า"],
+["Red, blue, and yellow are ___.","colors",["colors","animals","numbers","fruits"],"สีแดง สีน้ำเงิน และสีเหลืองคือสี"],
+["An elephant is ___.","big",["big","small","hot","cold"],"ช้างตัวใหญ่"],
+["I brush my ___ before bed.","teeth",["teeth","shoes","book","desk"],"ฉันแปรงฟันก่อนนอน"],
+["What is your ___? My name is Tom.","name",["name","age","color","food"],"คุณชื่ออะไร ฉันชื่อทอม"],
+["Good ___, teacher! It is seven o’clock in the morning.","morning",["morning","night","afternoon","evening"],"สวัสดีตอนเช้าค่ะ/ครับคุณครู"],
+["Rice is my favorite ___.","food",["food","animal","color","toy"],"ข้าวเป็นอาหารโปรดของฉัน"],
+["A dog has four ___.","legs",["legs","wings","hats","books"],"สุนัขมีสี่ขา"]
+];
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+$('say').innerHTML=ICON;
+let list,i,score,answered,cur;
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function speak(text,btn){
+  if(!synth){$('hint').textContent='เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน ลองใช้ Chrome, Safari หรือ Edge';return}
+  try{
+    synth.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=.85;
+    const v=synth.getVoices().find(x=>/^en[-_]US/i.test(x.lang))||synth.getVoices().find(x=>/^en/i.test(x.lang));
+    if(v)u.voice=v;
+    if(btn){btn.classList.add('on');const off=()=>btn.classList.remove('on');u.onend=off;u.onerror=off}
+    synth.speak(u);
+  }catch(e){}
+}
+function start(){
+  list=shuffle(Q).slice(0,10);i=0;score=0;
+  $('end').hidden=true;$('game').hidden=false;show();
+}
+function sentenceHTML(s,fill,cls){
+  return s.replace('___','<span class="blank'+(cls?' '+cls:'')+'">'+(fill||'&nbsp;&nbsp;&nbsp;&nbsp;')+'</span>');
+}
+function show(){
+  cur=list[i];answered=false;
+  $('prog').textContent='ข้อ '+(i+1)+'/10';
+  $('score').textContent='คะแนน '+score;
+  $('fill').style.width=(i/10*100)+'%';
+  $('sentence').innerHTML=sentenceHTML(cur[0]);
+  $('fb').hidden=true;$('next').hidden=true;
+  const box=$('opts');box.innerHTML='';
+  shuffle(cur[2]).forEach(w=>{
+    const row=document.createElement('div');row.className='opt';
+    const b=document.createElement('button');b.className='w';b.textContent=w;
+    b.onclick=()=>pick(w,b);
+    const s=document.createElement('button');s.className='spk sm';s.innerHTML=ICON;
+    s.setAttribute('aria-label','ฟังคำว่า '+w);
+    s.onclick=()=>speak(w,s);
+    row.append(b,s);box.append(row);
+  });
+}
+function pick(w,btn){
+  if(answered)return;answered=true;
+  const ok=w===cur[1];
+  if(ok)score++;
+  document.querySelectorAll('.w').forEach(x=>{
+    x.disabled=true;
+    if(x.textContent===cur[1])x.classList.add('ok');
+  });
+  if(!ok)btn.classList.add('bad');
+  $('sentence').innerHTML=sentenceHTML(cur[0],cur[1],'ok');
+  const fb=$('fb');fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'ถูกต้อง!':'ยังไม่ถูก คำตอบคือ “'+cur[1]+'”')+'<small>'+cur[3]+'</small>';
+  $('score').textContent='คะแนน '+score;
+  $('next').hidden=false;
+  $('next').textContent=i===9?'ดูผลคะแนน':'ข้อต่อไป';
+  $('next').focus();
+  speak(cur[0].replace('___',cur[1]),$('say'));
+}
+$('say').onclick=()=>speak(answered?cur[0].replace('___',cur[1]):cur[0].replace('___','blank'),$('say'));
+$('next').onclick=()=>{
+  if(i===9){
+    $('fill').style.width='100%';
+    $('game').hidden=true;$('end').hidden=false;
+    $('final').textContent=score+'/10';
+    $('msg').textContent=score>=9?'เยี่ยมมาก! ภาษาอังกฤษของคุณแข็งแรงสุด ๆ':score>=6?'ทำได้ดี! ลองเล่นอีกรอบเพื่อให้แม่นขึ้น':'สู้ ๆ! ฟังประโยคซ้ำหลายครั้งแล้วลองใหม่ได้เลย';
+    $('again').focus();
+  }else{i++;show()}
+};
+$('again').onclick=start;
+if(synth&&synth.onvoiceschanged!==undefined)synth.onvoiceschanged=()=>{};
+start();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
